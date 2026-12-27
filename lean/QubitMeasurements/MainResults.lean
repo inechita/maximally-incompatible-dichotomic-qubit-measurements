@@ -4,8 +4,8 @@ import QubitMeasurements.FourAndSix
 /-!
 # The values of `R_g` for `g = 2, 3, 4, 6`
 
-All four values are proved.  The statements for `g = 5, 7, 8, 9`, which are not proved, are in
-`QubitMeasurements/Conjectures.lean`; nothing in this file depends on them.
+The five-vector proof uses these results in `QubitMeasurements/Five.lean`.
+The degree-22 characterization is in `QubitMeasurements/FiveRoot/Value.lean`.
 -/
 
 namespace QubitSettings
