@@ -4,9 +4,8 @@ import QubitMeasurements.FourAndSix
 /-!
 # The values of `R_g` for `g = 2, 3, 4, 6`
 
-The five-vector proof uses these results in `QubitMeasurements/Five.lean`.
-The degree-22 characterization is in `QubitMeasurements/FiveRoot/Value.lean`.
-Amos J. Maley added the seven-setting result in `QubitMeasurements/SevenResults.lean`.
+All four values are proved.  The statements for `g = 5, 7, 8, 9`, which are not proved, are in
+`QubitMeasurements/Conjectures.lean`; nothing in this file depends on them.
 -/
 
 namespace QubitSettings
