@@ -1,0 +1,79 @@
+import QubitMeasurements.Seven.Minor13Layout1050
+
+/-!
+# Spending the supply slots in order
+
+Thirteen contacts, local ID 1050, key K2882303761652265495. The dominant side is positive.
+-/
+
+namespace QubitSettings.Seven.Census.Thirteen.Ordinary
+
+open Minor
+
+open Pieces1050
+
+set_option maxRecDepth 65536
+set_option maxHeartbeats 28000000
+
+def residualSupply1050_1 : ℕ := 0x1fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+def cursorSupply1050_1 : ℕ := 0x168
+
+theorem stepSupply1050_0 :
+    Split.segment (Matching.slot table1050) id Nat.succ
+      residualSupply1050_1 cursorSupply1050_1
+      a.pos mask1050 0 = true := by
+  decide +kernel
+
+def residualSupply1050_2 : ℕ := 0x1fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+def cursorSupply1050_2 : ℕ := 0x26e
+
+theorem stepSupply1050_1 :
+    Split.segment (Matching.slot table1050) id Nat.succ
+      residualSupply1050_2 cursorSupply1050_2
+      b.neg residualSupply1050_1 cursorSupply1050_1 = true := by
+  decide +kernel
+
+def residualSupply1050_3 : ℕ := 0x1ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+def cursorSupply1050_3 : ℕ := 0x4f2
+
+theorem stepSupply1050_2 :
+    Split.segment (Matching.slot table1050) id Nat.succ
+      residualSupply1050_3 cursorSupply1050_3
+      c.pos residualSupply1050_2 cursorSupply1050_2 = true := by
+  decide +kernel
+
+def residualSupply1050_4 : ℕ := 0x1ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+def cursorSupply1050_4 : ℕ := 0x681
+
+theorem stepSupply1050_3 :
+    Split.segment (Matching.slot table1050) id Nat.succ
+      residualSupply1050_4 cursorSupply1050_4
+      d.pos residualSupply1050_3 cursorSupply1050_3 = true := by
+  decide +kernel
+
+def residualSupply1050_5 : ℕ := 0x1ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+def cursorSupply1050_5 : ℕ := 0x8d9
+
+theorem stepSupply1050_4 :
+    Split.segment (Matching.slot table1050) id Nat.succ
+      residualSupply1050_5 cursorSupply1050_5
+      e.neg residualSupply1050_4 cursorSupply1050_4 = true := by
+  decide +kernel
+
+theorem stepSupply1050_5 :
+    Matching.scan (Matching.slot table1050) id Nat.succ
+      f.pos residualSupply1050_5 cursorSupply1050_5 = true := by
+  decide +kernel
+
+theorem scanSupply1050 :
+    Matching.scan (Matching.slot table1050) id Nat.succ
+      (Split.supply test1050 checked1050.family.directions) mask1050 0 = true := by
+  rw [supply_eq]
+  simp only [List.append_assoc]
+  exact Split.stitch stepSupply1050_0 <|
+    Split.stitch stepSupply1050_1 <|
+    Split.stitch stepSupply1050_2 <|
+    Split.stitch stepSupply1050_3 <|
+    Split.stitch stepSupply1050_4 stepSupply1050_5
+
+end QubitSettings.Seven.Census.Thirteen.Ordinary

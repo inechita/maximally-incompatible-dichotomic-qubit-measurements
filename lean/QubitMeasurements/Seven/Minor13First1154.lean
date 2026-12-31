@@ -1,0 +1,27 @@
+import QubitMeasurements.Seven.Minor13Terms1154
+
+/-!
+# The first 1512 supply entries
+
+Thirteen contacts, local ID 1154, key K4665729248320819655. The dominant side is positive.
+-/
+
+namespace QubitSettings.Seven.Census.Thirteen.Ordinary
+
+open Minor
+
+open Pieces1154
+
+set_option maxRecDepth 65536
+set_option maxHeartbeats 28000000
+
+def residualSupply1154_1 : ℕ := 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+def cursorSupply1154_1 : ℕ := 0x5e8
+
+theorem stepSupply1154_0 :
+    Split.segment (Matching.slot table1154) id Nat.succ
+      residualSupply1154_1 cursorSupply1154_1
+      a.pos mask1154 0 = true := by
+  decide +kernel
+
+end QubitSettings.Seven.Census.Thirteen.Ordinary

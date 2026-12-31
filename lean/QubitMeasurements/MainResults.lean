@@ -6,6 +6,7 @@ import QubitMeasurements.FourAndSix
 
 The five-vector proof uses these results in `QubitMeasurements/Five.lean`.
 The degree-22 characterization is in `QubitMeasurements/FiveRoot/Value.lean`.
+Amos J. Maley added the seven-setting result in `QubitMeasurements/SevenResults.lean`.
 -/
 
 namespace QubitSettings
