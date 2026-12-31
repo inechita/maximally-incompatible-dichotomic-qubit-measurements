@@ -6,7 +6,7 @@ This repository contains Lean 4 proofs of the two main results of the paper
 
 The paper finds the most incompatible tuples of four and of six two-outcome measurements on a qubit.
 
-This file first presents [the problem](#the-problem) and the results of the paper. It then describes the Lean code: [the statements](#the-lean-statements) of the main results, [how to check the proofs](#checking-the-proofs-on-your-computer) on your computer, and [the contents of the `lean` folder](#contents-of-the-lean-folder). It ends with a list of [conjectures](#conjectures) for five, seven, eight and nine measurements, on which we welcome collaborations.
+This file first presents [the problem](#the-problem) and the results of the paper. It then describes the Lean code: [the statements](#the-lean-statements) of the main results, [how to check the proofs](#checking-the-proofs-on-your-computer) on your computer, and [the contents of the `lean` folder](#contents-of-the-lean-folder). It ends with a list of [conjectures](#conjectures) on which we welcome collaborations.
 
 ## The problem
 
@@ -85,13 +85,17 @@ theorem R_four : R 4 = √13 / 2
 theorem R_six : R 6 = 6 / √10
 ```
 
-**What is not formalized.** The Lean code is about the vector problem, that is, the numbers $R_g$. It does not contain quantum measurements, the identity $\gamma(2,g)=1/R_g$, or any statement about uniqueness of the optimal configurations.
+**Five vectors.** [`R_five_exact`](lean/QubitMeasurements/Five.lean) gives $R_5$ in the geometric parametrization `Five.value`. [`R_five`](lean/QubitMeasurements/FiveRoot/Value.lean) proves the original conjecture that $R_5$ is the largest real root of the degree-22 polynomial in its statement.
+
+**Optimizers.** [`R_five_optimizers`](lean/QubitMeasurements/FiveOrbit.lean) and [`R_six_optimizers`](lean/QubitMeasurements/SixOrbit.lean) characterize all maximizing tuples. A tuple is optimal exactly when it agrees with `Five.witness` or `SixVec.xtetra`, respectively, up to one orthogonal transformation, a permutation and independent sign changes. These proofs follow [Amos J. Maley, Theorems 1.1 and 6.1](https://doi.org/10.5281/zenodo.25574378) in the vector model of Ion Nechita and Monique Laurent and use their value theorem `R_six`.
+
+**Scope.** The Lean statements concern vectors. Quantum measurements and the identity $\gamma(2,g)=1/R_g$ remain outside this formalization.
 
 We welcome collaborations on formalizing the link between the vector problem and the quantum information problem of finding the most incompatible dichotomic qubit measurements, that is, the identity $\gamma(2,g)=1/R_g$ of [BEKMN, Proposition 6.12]. Quantum measurements (POVMs) are already defined in two Lean libraries, [`QuantumInfo`](https://github.com/leanprover-community/physlib/tree/master/QuantumInfo) in Physlib and [QICLean](https://github.com/LionSR/QICLean), and either or both could be the starting point.
 
 ## Checking the proofs on your computer
 
-These steps check the proofs for $g=2,3,4,6$. You need `git`, an internet connection, and about 12 GB of free disk space, almost all of it for Lean and its mathematical library Mathlib.
+These steps check the values for $g=2,3,4,5,6$ and both optimizer classifications. You need `git`, an internet connection, and about 12 GB of free disk space, almost all of it for Lean and its mathematical library Mathlib.
 
 1. Install Lean's version manager `elan`, following the [official instructions](https://lean-lang.org/install/). It downloads the right version of Lean (4.33.1) by itself in step 3.
 
@@ -108,7 +112,7 @@ These steps check the proofs for $g=2,3,4,6$. You need `git`, an internet connec
    lake exe cache get
    ```
 
-4. Check all the proofs. This takes a few minutes, most of it for $g=6$.
+4. Check all the proofs.
 
    ```sh
    lake build
@@ -128,10 +132,16 @@ These steps check the proofs for $g=2,3,4,6$. You need `git`, an internet connec
    'QubitSettings.R_two' depends on axioms: [propext, Classical.choice, Quot.sound]
    'QubitSettings.R_three' depends on axioms: [propext, Classical.choice, Quot.sound]
    'QubitSettings.R_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'QubitSettings.R_five_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'QubitSettings.R_five_squared_greatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'QubitSettings.R_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'QubitSettings.R_five_optimizers' depends on axioms: [propext, Classical.choice, Quot.sound]
    'QubitSettings.R_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'QubitSettings.R_six_optimizers' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'QubitSettings.R_six_optimizer_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
    ```
 
-   These are the three standard axioms of Lean. An incomplete proof would show `sorryAx` in the list. The same file also restates the four values with all the definitions above written out, so you can check that they say what you expect.
+   These are the three standard axioms of Lean. An incomplete proof would show `sorryAx` in the list. The same file also restates the five values with the vector constraints written out, so you can check that they say what you expect.
 
 ## Contents of the `lean` folder
 
@@ -139,32 +149,34 @@ These steps check the proofs for $g=2,3,4,6$. You need `git`, an internet connec
 |:---|:---|
 | `Basic.lean` | definitions of $L$, $M$, $R_g$; the maximum is attained |
 | `MainResults.lean` | the values of $R_g$ for $g=2,3,4,6$, all proved |
-| `Conjectures.lean` | statements for $g=5,7,8,9$, **not proved**: each one ends in `sorry` |
+| `Conjectures.lean` | remaining open statements, excluded from the default build |
 | `AtMostThree.lean` | $R_g\leq\sqrt g$ for all $g$, with equality for $g\leq3$ |
 | `FourVectors.lean` | the inequality $4L^2\leq13M^2$ for four vectors, and an optimal configuration |
 | `SixVectors.lean` | the inequality $2L^2+3Q\leq9M^2$ for six vectors, where $Q=\sum_i\lVert x_i\rVert^2$, and the tetrahedral configuration |
 | `CutSix/` | the lemma behind $g=6$: if $X$ is a $6\times6$ correlation matrix, then $\frac13I+\frac23X$ lies in the cut polytope |
 | `FourAndSix.lean` | the maximum for $g=4$ and $g=6$, from the files above |
+| `Five.lean` | exact value for five vectors in the geometric parametrization |
+| `FiveRoot/Value.lean` | degree-22 greatest-root characterization of $R_5$ |
+| `FiveOrbit.lean`, `SixOrbit.lean` | optimizer classifications for five and six vectors |
 | `Audit.lean` | the check of step 5 |
 
-`Conjectures.lean` is not imported by any other file and is not part of `lake build`. To check that its statements are well formed, run `lake build QubitMeasurements.Conjectures`; it reports four `sorry` warnings.
+`Conjectures.lean` is not imported by any other file and is not part of `lake build`. To check that its statements are well formed, run `lake build QubitMeasurements.Conjectures`; it reports three `sorry` warnings.
 
 The files `CutSix/Tables.lean` and `CutSix/Data0.lean` to `CutSix/Data15.lean` contain a finite certificate produced by the script `lean/scripts/cut6_certificate.py` (Python with `numpy` and `scipy`). You do not need to run or trust the script, because Lean checks the certificate itself.
 
 ## Conjectures
 
-The smallest open cases are $g=5,7,8,9$. Numerical optimization suggests the following values:
+Numerical optimization suggests the following values for the remaining cases.
 
 | $g$ | $R_g$ | $\gamma(2,g)$ | Bloch axes of the best known tuple |
 |:---:|:---:|:---:|:---|
-| 5 | $\approx1.844454$ | $\approx0.5422$ | three coplanar lines, and two lines in a plane perpendicular to theirs |
 | 7 | $\frac43+\frac1{\sqrt3}\approx1.910684$ | $\approx0.5234$ | the three coordinate axes and the four body diagonals of a cube |
 | 8 | $\approx1.922223$ | $\approx0.5202$ | no simple description known |
 | 9 | $(3\sqrt6-2\sqrt3)/2\approx1.942184$ | $\approx0.5149$ | the three coordinate axes and the six face diagonals of a cube |
 
-For $g=5$, the conjectured value is the largest real root of an explicit polynomial of degree 22 with integer coefficients. For $g=8$, we do not know a closed form. The values of $\gamma(2,g)$ agree with the numerical upper bounds in [BQGMCT, Table I]. What is missing in each case is a proof that no other configuration does better.
+For $g=8$, we do not know a closed form. The values of $\gamma(2,g)$ agree with the numerical upper bounds in [BQGMCT, Table I]. What is missing in each case is a proof that no other configuration does better.
 
-The file [`Conjectures.lean`](lean/QubitMeasurements/Conjectures.lean) contains the precise Lean statements for these four values of $R_g$, with `sorry` in place of the proofs. We welcome collaborations on this problem.
+The file [`Conjectures.lean`](lean/QubitMeasurements/Conjectures.lean) contains the precise Lean statements for these three values of $R_g$, with `sorry` in place of the proofs. We welcome collaborations on this problem.
 
 ## References
 
