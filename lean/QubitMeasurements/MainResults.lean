@@ -4,8 +4,8 @@ import QubitMeasurements.FourAndSix
 /-!
 # The values of `R_g` for `g = 2, 3, 4, 6`
 
-All four values are proved.  The statements for `g = 5, 7, 8, 9`, which are not proved, are in
-`QubitMeasurements/Conjectures.lean`; nothing in this file depends on them.
+The four proofs below are unchanged. Amos J. Maley added the seven-setting result in
+QubitMeasurements/SevenResults.lean.
 -/
 
 namespace QubitSettings

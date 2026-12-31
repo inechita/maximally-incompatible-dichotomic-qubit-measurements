@@ -1,10 +1,10 @@
-import QubitMeasurements.Basic
+import QubitMeasurements.SevenResults
 
 /-!
-# The values of `R_g` for `g = 5, 7, 8, 9`: open statements
+# The values of `R_g` for `g = 5, 8, 9`: open statements
 
-**Nothing in this file is proved.**  Each statement ends in `sorry` and records the value suggested by
-a numerical optimization.  No other file of the project imports this one.
+Amos J. Maley moved the proved seven-setting statement to `SevenResults.lean`.
+The three conjectures below are excluded from the default build.
 -/
 
 namespace QubitSettings
@@ -18,11 +18,6 @@ theorem R_five :
         + 103412864 * r ^ 14 - 370167904 * r ^ 12 + 875944512 * r ^ 10 - 1278013064 * r ^ 8
         + 996522896 * r ^ 6 - 405658244 * r ^ 4 + 421404504 * r ^ 2 - 396011825 = 0}
       (R 5) := by
-  sorry
-
-/-- *Not proved.*  `R₇ = 4/3 + 1/√3 ≈ 1.910684`, the value of the configuration formed by the three
-coordinate axes and the four body diagonals of a cube. -/
-theorem R_seven : R 7 = 4 / 3 + 1 / √3 := by
   sorry
 
 /-- *Not proved.*  `R₈ ≈ 1.9222227566`.  No closed form is known. -/

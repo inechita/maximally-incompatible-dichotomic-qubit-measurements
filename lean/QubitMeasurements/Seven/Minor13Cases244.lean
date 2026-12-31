@@ -1,0 +1,99 @@
+import QubitMeasurements.Seven.Minor13Cases243
+
+/-!
+# Ordinary signed minors with thirteen contacts, part 244
+-/
+
+namespace QubitSettings.Seven.Census.Thirteen.Ordinary
+
+open Minor
+
+-- (13,1422) K16226750942073126917
+def test1422 : Test 9 :=
+  ⟨![1, 2, 3, 5], ![0, 3, 4, 6], true, ![0, 1, 2, 3], []⟩
+
+def slots1422 : ℕ := 0x10c64001f003e0f80000a86000c0000
+def order1422 : ℕ := 0x2e016c0b405902c013409804b025012408604202080ac07e07303901b80da040014804c02406a01100840f0027
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 28000000 in
+theorem certificate1422 :
+    verify test1422 checked1422.family.directions slots1422 order1422 = true := by
+  decide +kernel
+
+def proof1422 : Proof :=
+  ⟨⟨16226750942073126917, 1, 2999425, _, recipe1422, checked1422⟩,
+    primes9, verify_balanced certificate1422⟩
+
+-- (13,1423) K16285016253964226883
+def test1423 : Test 12 :=
+  ⟨![0, 1, 2, 3], ![3, 4, 5, 6], true, ![0, 2, 2, 7], []⟩
+
+def slots1423 : ℕ := 0x7fffff9c1c1e9c7f9c1c7f9c1eff9e7803fffe2ab7fe3febfe801049fffd003401fffffff803c01449f24f807c0000
+def order1423 : ℕ := 0x27c13d052033c0fa11109c043c24c12503601ac09206e090011c21c10d01e00e802a095084004c2ec1750ba05c42e41730b805bc2dc16d0b605a42d416b0b4059c2cc16507883bc1ca1610b0038c2c40e40af83881360d40a3834813c07c09b81e80d404808f811806c01407e004812e096061825005e02e01680b0044021010007c1fc0fd08383ec2c80f00b183b81da0ec07583a81d20e807383982881430a105702b615a09a04cc2640d1068044c19c12c09584a82a81530a9047023611a03801bc24206d08a04e42240e10a4835419210104c03141880cb06104f027613a0a6052c294104081840819a0cc084832824812309101a40d006703301940c806303101840c010c08584281ba0db01982f4176030060830017e0be0498248122090047823811a08c045822817008805b017c0bc05d02e016c0b405902c015c0ac05502a014c1720b701483641ae02605882bc0460b505a02cc164016
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 28000000 in
+theorem certificate1423 :
+    verify test1423 checked1423.family.directions slots1423 order1423 = true := by
+  decide +kernel
+
+def proof1423 : Proof :=
+  ⟨⟨16285016253964226883, 0, 606835, _, recipe1423, checked1423⟩,
+    primes12, verify_balanced certificate1423⟩
+
+-- (13,1424) K16285016253965271363
+def test1424 : Test 10 :=
+  ⟨![0, 1, 2, 4], ![0, 3, 5, 6], true, ![0, 2, 2, 3], []⟩
+
+def slots1424 : ℕ := 0xffd3ffffff0ffffffd3fffd0f03dffccc1790bcbffe2ffffffffc40008b8222e03cbc032f00880202003cbc002f00cb8002003cfc0f3fcbc8020200bffc001000000006060
+def order1424 : ℕ := 0x21311188643402270c4061c28618510f88543301c50c4867833a1790cd84842400b305905cc2e410d086084441e21809f889430c1dc05786d0416214084871042013d09e04ec4480ad05602ac22c10708304142081f510287ec26a2090b705b41f616b10087dc3161bb0b786443201310c703641b00d706b05982ca1640b187cc3261fa07b881c2d81f804e86f03da1f606086e83e412b09504a440c0d1068033c19c0bf05f02f41781c60f387743381b50b0858023e11e0c005fc2e217004505dc2ec15f0af024412008f04701fc0fc07d03e07543a621608d875c2ea1da04585882fc1d803c81e03a811908c045c3d0089044021c10c07703b01d40e81af0d5869c35c1aa0d307303701b70db071c4381e90ba078036422210707c425a1e60e908784142040f803b41ca18f06988003d820d10607bc3dc1820e8073c39c06f03381740aa04501807ac4241bd0fa06043ac17d0d801cc01a00e00301c800a22110b888044c2030fc88084101840c187443661e30ec87883621e50ed87903d416a0b485a02ce15d0ae056c2b41590ac055c2ac06d036012c0d4049024011c08c06b022010c08404102000fc07c152
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 28000000 in
+theorem certificate1424 :
+    verify test1424 checked1424.family.directions slots1424 order1424 = true := by
+  decide +kernel
+
+def proof1424 : Proof :=
+  ⟨⟨16285016253965271363, 1, 605221, _, recipe1424, checked1424⟩,
+    primes10, verify_balanced certificate1424⟩
+
+-- (13,1425) K16429131440932795431
+def test1425 : Test 10 :=
+  ⟨![0, 2, 3, 4], ![0, 1, 5, 6], false, ![0, 1, 7, 7], []⟩
+
+def slots1425 : ℕ := 0x400c00
+def order1425 : ℕ := 0x2c014016
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 28000000 in
+theorem certificate1425 :
+    verify test1425 checked1425.family.directions slots1425 order1425 = true := by
+  decide +kernel
+
+def proof1425 : Proof :=
+  ⟨⟨16429131440932795431, 1, 85795, _, recipe1425, checked1425⟩,
+    primes10, verify_balanced certificate1425⟩
+
+-- (13,1426) K16501190134281273863
+def test1426 : Test 10 :=
+  ⟨![0, 1, 2, 4], ![0, 3, 5, 6], false, ![0, 3, 6, 6], []⟩
+
+def slots1426 : ℕ := 0x1ffec03080
+def order1426 : ℕ := 0x24011808804202000f807803a017006807003601a00c8058018007
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 28000000 in
+theorem certificate1426 :
+    verify test1426 checked1426.family.directions slots1426 order1426 = true := by
+  decide +kernel
+
+def proof1426 : Proof :=
+  ⟨⟨16501190134281273863, 1, 116487, _, recipe1426, checked1426⟩,
+    primes10, verify_balanced certificate1426⟩
+
+def part244 : List (ℕ × Proof) :=
+  [(1422, proof1422), (1423, proof1423), (1424, proof1424), (1425, proof1425), (1426, proof1426)]
+
+end QubitSettings.Seven.Census.Thirteen.Ordinary
